@@ -1,10 +1,8 @@
 let qrCodeObj = null;
 
-// Hàm khởi tạo hoặc vẽ lại mã QR
 function generateQR(id, name) {
     const qrContainer = document.getElementById('qrcode');
-    qrContainer.innerHTML = ""; // Xóa mã QR cũ
-    
+    qrContainer.innerHTML = ""; 
     qrCodeObj = new QRCode(qrContainer, {
         text: id + name,
         width: 180,
@@ -15,21 +13,16 @@ function generateQR(id, name) {
     });
 }
 
-// Hàm cập nhật giao diện
 function updateUI(id, name) {
     document.getElementById('display-name').textContent = `${name}(${id})`;
     generateQR(id, name);
 }
 
-// Lấy dữ liệu khi tải trang
 function initApp() {
     const params = new URLSearchParams(window.location.search);
-    
-    // Ưu tiên 1: Lấy từ URL (nếu có)
     let id = params.get('id');
     let name = params.get('name');
 
-    // Ưu tiên 2: Nếu không có trên URL, lấy từ bộ nhớ điện thoại (Local Storage)
     if (!id || !name) {
         id = localStorage.getItem('app_id') || 'V25093848';
         name = localStorage.getItem('app_name') || 'Bùi Văn Thí';
@@ -40,14 +33,11 @@ function initApp() {
     startTimer();
 }
 
-// Xử lý phần Cài đặt
 function openSettings() {
-    // Điền sẵn thông tin hiện tại vào ô nhập
     const currentId = localStorage.getItem('app_id') || 'V25093848';
     const currentName = localStorage.getItem('app_name') || 'Bùi Văn Thí';
     document.getElementById('inputId').value = currentId;
     document.getElementById('inputName').value = currentName;
-    
     document.getElementById('settingsModal').style.display = 'flex';
 }
 
@@ -64,19 +54,15 @@ function saveSettings() {
         return;
     }
 
-    // Lưu vào bộ nhớ điện thoại
     localStorage.setItem('app_id', newId);
     localStorage.setItem('app_name', newName);
 
-    // Cập nhật lại giao diện
     updateUI(newId, newName);
     closeSettings();
     
-    // Xóa các tham số trên URL để tránh bị ghi đè lại khi F5
     window.history.replaceState({}, document.title, window.location.pathname);
 }
 
-// Hiển thị thời gian
 function startTime() {
     const now = new Date();
     const formatted = now.getFullYear() + '-' + 
@@ -88,11 +74,10 @@ function startTime() {
     document.getElementById('current-date').textContent = formatted;
 }
 
-// Đồng hồ đếm ngược
 function startTimer() {
     let timeLeft = 6029; 
     const timerEl = document.getElementById('timer');
-    timerEl.textContent = `01:40:29`; // Hiển thị ngay lập tức
+    timerEl.textContent = `01:40:29`; 
 
     setInterval(() => {
         if (timeLeft > 0) timeLeft--;
@@ -103,5 +88,4 @@ function startTimer() {
     }, 1000);
 }
 
-// Chạy app khi tải xong
 window.onload = initApp;
