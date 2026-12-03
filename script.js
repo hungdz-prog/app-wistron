@@ -1,132 +1,46 @@
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+// 1. Lấy tham số URL
+const params = new URLSearchParams(window.location.search);
+const id = params.get('id') || 'V25093848';
+const name = params.get('name') || 'Bùi Văn Thí';
 
-body {
-    background-color: #0d1117; /* Nền tối màu xanh đen giống ảnh */
-    color: #fff;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
+// 2. Hiển thị tên và mã ID
+document.getElementById('display-name').textContent = `${name}(${id})`;
 
-/* Thanh top bar */
-.top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 15px 20px;
-    padding-top: 40px; /* Tránh tai thỏ điện thoại */
-    position: relative;
-}
+// 3. Tạo mã QR
+const qrContainer = document.getElementById('qrcode');
+new QRCode(qrContainer, {
+    text: id + name,
+    width: 180,
+    height: 180,
+    colorDark : "#000000",
+    colorLight : "#ffffff",
+    correctLevel : QRCode.CorrectLevel.H
+});
 
-.back-btn {
-    color: #fff;
-    cursor: pointer;
-}
+// 4. Hiển thị thời gian hiện tại
+const now = new Date();
+const formatted = now.getFullYear() + '-' + 
+                  String(now.getMonth() + 1).padStart(2, '0') + '-' + 
+                  String(now.getDate()).padStart(2, '0') + ' ' + 
+                  String(now.getHours()).padStart(2, '0') + ':' + 
+                  String(now.getMinutes()).padStart(2, '0') + ':' + 
+                  String(now.getSeconds()).padStart(2, '0');
+document.getElementById('current-date').textContent = formatted;
 
-.user-name {
-    color: #f0b041;
-    font-size: 16px;
-    font-weight: 600;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-}
+// 5. Đồng hồ đếm ngược (Bắt đầu từ 1 tiếng 40 phút 29 giây như trong ảnh)
+// 1 tiếng = 3600s, 40 phút = 2400s, 29s => Tổng = 6029 giây
+let timeLeft = 6029; 
+const timerEl = document.getElementById('timer');
 
-.status-badge {
-    background-color: #22c55e;
-    color: #fff;
-    font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-weight: bold;
-}
-
-/* Vùng chứa chính */
-.container {
-    flex: 1;
-    padding: 0 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-/* Khung cảnh báo màu cam */
-.warning-banner {
-    background-color: #f0b041;
-    width: 100%;
-    border-radius: 8px 8px 0 0;
-    padding: 12px 15px;
-    text-align: center;
-    color: #333;
-}
-
-.warn-en {
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 4px;
-}
-
-.warn-zh {
-    font-size: 12px;
-}
-
-/* Khung trắng chứa QR */
-.qr-card {
-    background-color: #fff;
-    width: 100%;
-    border-radius: 0 0 8px 8px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    color: #333;
-}
-
-.time-display {
-    font-size: 15px;
-    color: #666;
-    margin-bottom: 15px;
-    font-family: monospace;
-}
-
-.qr-container {
-    background: #fff;
-    padding: 10px;
-    border-radius: 8px;
-    margin-bottom: 15px;
-    border: 1px solid #eee;
-}
-
-.refresh-btn {
-    display: flex;
-    align-items: center;
-    color: #22c55e;
-    font-size: 14px;
-    margin-bottom: 8px;
-    font-weight: 500;
-}
-
-.status-text {
-    color: #22c55e;
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 4px;
-}
-
-.timer {
-    color: #22c55e;
-    font-size: 14px;
-    font-family: monospace;
-    letter-spacing: 1px;
-}
-
-/* Cảnh báo dưới cùng */
-.footer-warning {
-    margin-top: 30px;
-    padding: 0 20px;
-    font-size: 12px;
-    color: #999;
-    text-align: center;
-    line-height: 1.6;
-    margin-bottom: 30px;
-}
+setInterval(() => {
+    if (timeLeft > 0) {
+        timeLeft--;
+    }
+    const h = String(Math.floor(timeLeft / 3600)).padStart(2, '0');
+    const m = String(Math.floor((timeLeft % 3600) / 60)).padStart(2, '0');
+    const s = String(timeLeft % 60).padStart(2, '0');
+    
+    timerEl.textContent = `${h}:${m}:${s}`;
+}, 1000);
+// Hiển thị ngay lập tức không cần đợi 1s
+timerEl.textContent = `01:40:29`;
