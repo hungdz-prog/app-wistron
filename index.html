@@ -2,18 +2,53 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>App Wistron</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>QR Code</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Thư viện tạo mã QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
-    <div class="container">
-        <h1 id="display-id">Loading...</h1>
-        <p id="display-name"></p>
-        <p id="current-date"></p>
-        <div class="status" id="status">已生效</div>
-        <div class="timer" id="timer">00:00</div>
+    <!-- Thanh Header giả lập giống app -->
+    <div class="top-bar">
+        <div class="back-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </div>
+        <div class="user-name" id="display-name">Loading...</div>
+        <div class="status-badge">已生效</div>
     </div>
+
+    <div class="container">
+        <!-- Khung màu cam -->
+        <div class="warning-banner">
+            <div class="warn-en">Your device has met the safety regulations, please scan the code</div>
+            <div class="warn-zh">您的设备已符合安全规范，请扫码</div>
+        </div>
+
+        <!-- Khung trắng chứa QR -->
+        <div class="qr-card">
+            <div class="time-display" id="current-date">2026-12-03 09:18:17</div>
+            
+            <div class="qr-container">
+                <!-- Mã QR sẽ được tạo ở đây -->
+                <div id="qrcode"></div>
+            </div>
+
+            <div class="refresh-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 5px;"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                Refresh QR code
+            </div>
+            
+            <div class="status-text">Effective</div>
+            <div class="timer" id="timer">1:40:29</div>
+        </div>
+
+        <!-- Đoạn văn bản cảnh báo phía dưới -->
+        <div class="footer-warning">
+            尊敬的员工您好，您已进入企业涉密区域，出于企业安全考虑，您的手机摄像头将被禁止拍摄，感谢您的配合。
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
